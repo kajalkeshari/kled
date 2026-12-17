@@ -1,0 +1,17 @@
+node_modules/
+.env
+.env.*
+!.env.example
+build/
+dist/
+*.exe
+*.apk
+*.aab
+*.hprof
+*.zip
+*.log
+venv/
+.venv/
+__pycache__/
+.dart_tool/
+.gradle/

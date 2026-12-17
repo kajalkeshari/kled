@@ -1,0 +1,90 @@
+{
+  "name": "kled-measurements",
+  "version": "1.1.0",
+  "main": "main.js",
+
+  "bin": {
+    "kledmeasurements": "./index.js"
+  },
+
+  "scripts": {
+    "start": "nodemon index.js",
+    "dev": "node index.js",
+    "pkg": "pkg . --targets node16-win-x64 --output dist/kled.exe",
+    "test": "npx electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder"
+  },
+  "keywords": [],
+  "author": "Porchys",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "bcryptjs": "^2.4.3",
+    "body-parser": "^1.20.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "ejs": "^3.1.10",
+    "exceljs": "^4.4.0",
+    "express": "^4.21.2",
+    "ip": "^2.0.1",
+    "json2csv": "^6.0.0-alpha.2",
+    "jsonwebtoken": "^9.0.2",
+    "jwt-simple": "^0.5.6",
+    "mqtt": "^5.10.3",
+    "multer": "^1.4.5-lts.1",
+    "node-machine-id": "^1.1.12",
+    "nodemailer": "^6.10.0",
+    "sequelize": "^6.37.5",
+    "socket.io": "^4.8.1",
+    "socket.io-client": "^4.8.1",
+    "sqlite3": "^5.1.7"
+  },
+  "devDependencies": {
+    "electron": "^28.3.3",
+    "electron-builder": "^25.1.8",
+    "node-abi": "^4.1.0",
+    "nodemon": "^3.1.9",
+    "sequelize-cli": "^6.6.2"
+  },
+  "build": {
+    "appId": "com.kled.measurements",
+    "asar": false,
+    "productName": "KLED Measurements",
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "files": [
+      "main.js",
+      "index.html",
+      "mqtt/**/*",
+      "frontend/build/**/*",
+      "routes/**/*",
+      "controllers/**/*",
+      "models/**/*",
+      "index.js",
+      "backup/**/*",
+      "db.js",
+      ".env",
+      "package.json",
+      "middleware/**/*",
+      "node_modules/**"
+    ],
+    "extraResources": [
+      {
+        "from": "./database",
+        "to": "app/database",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    }
+  }
+}
